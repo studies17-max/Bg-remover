@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Remove image backgrounds instantly. Paste a screenshot, upload an image, and download a transparent PNG." />
+  <title>BG Remover — Make your subject stand out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>bg<span class="brand-light">remover</span></span></a>
+    <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button><a class="nav-cta" href="#workspace">Try it free <span>↗</span></a></div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> YOUR IMAGE. A CLEAN SLATE. <span class="eyebrow-pill">AI POWERED</span></div>
+      <h1>Make your subject<br><span>stand out.</span></h1>
+      <p class="hero-copy">Remove image backgrounds in seconds. Paste a screenshot, drop in a photo, and let AI do the clean-up.</p>
+      <div class="trust-row"><span><i>✓</i> No design skills needed</span><span><i>✓</i> Crisp transparent PNG</span><span><i>✓</i> Fast and simple</span></div>
+    </section>
+
+    <section class="workspace-section" id="workspace">
+      <div class="workspace-card" id="dropZone">
+        <div class="workspace-top"><div><span class="live-dot"></span><span class="workspace-label">YOUR CREATIVE WORKSPACE</span></div><span class="format-note">PNG · JPG · WEBP <b>•</b> UP TO 12 MB</span></div>
+        <div class="empty-state" id="emptyState">
+          <div class="upload-art"><div class="art-back"></div><div class="art-front"><span class="image-symbol">▧</span><span class="art-plus">+</span></div><div class="art-sparkle">✦</div></div>
+          <h2>Drop an image to get started</h2>
+          <p>Drag and drop a file here, or paste a screenshot directly.</p>
+          <div class="upload-actions"><button class="primary-btn" id="uploadBtn"><span>↑</span> Upload an image</button><button class="secondary-btn" id="pasteBtn"><span>▣</span> Paste image <kbd>Ctrl V</kbd></button></div>
+          <div class="or-line"><span>OR JUST DROP IT HERE</span></div>
+          <p class="privacy-note"><span>♧</span> Your image stays yours. We only process it when you ask.</p>
+        </div>
+        <div class="editor hidden" id="editor">
+          <div class="editor-toolbar"><div class="file-info"><span class="file-icon">▧</span><span id="fileName">your-image.png</span><span class="ready-tag">READY</span></div><button class="text-btn" id="replaceBtn">↻ Replace image</button></div>
+          <div class="preview-grid">
+            <div class="preview-panel"><div class="preview-heading">ORIGINAL <span>Before</span></div><div class="image-stage" id="originalStage"><img id="originalPreview" alt="Original uploaded image"></div></div>
+            <div class="preview-panel"><div class="preview-heading">RESULT <span id="resultStatus">Waiting for AI</span></div><div class="image-stage checker" id="resultStage"><div class="result-placeholder" id="resultPlaceholder"><div class="magic-icon">✦</div><strong>Your cut-out appears here</strong><small>Clean edges. Transparent background.</small></div><img id="resultPreview" class="hidden" alt="Background removed result"></div></div>
+          </div>
+          <div class="editor-bottom"><div class="background-tools"><span class="tool-label">PREVIEW BACKGROUND</span><button class="swatch active" data-bg="transparent" title="Transparent"></button><button class="swatch white" data-bg="#ffffff" title="White"></button><button class="swatch dark" data-bg="#171923" title="Dark"></button><button class="swatch lavender" data-bg="#e9e5ff" title="Lavender"></button><label class="custom-color" title="Choose a background color">＋<input type="color" id="customColor" value="#dceafe"></label></div><div class="editor-actions"><button class="secondary-btn small" id="resetBtn">Reset</button><button class="primary-btn" id="removeBtn"><span>✦</span> Remove background</button><a class="primary-btn download-btn disabled" id="downloadBtn" download="background-removed.png">↓ Download PNG</a></div></div>
+        </div>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <div class="paste-hint"><span class="keyboard-icon">⌘</span><span><strong>Quick tip:</strong> Take a screenshot, copy it, then press <kbd>Ctrl</kbd> + <kbd>V</kbd> anywhere on this page.</span><span class="hint-right">Mac? Use <kbd>⌘</kbd> + <kbd>V</kbd></span></div>
+    </section>
+
+    <section class="mini-stats"><div><strong>1 click</strong><span>to a clean cut-out</span></div><div><strong>AI precision</strong><span>for detailed edges</span></div><div><strong>PNG ready</strong><span>transparent by default</span></div></section>
+
+    <section class="features section-wrap" id="features">
+      <div class="section-kicker">LESS EDITING. MORE CREATING.</div><h2>Everything you need.<br><span>Nothing you don't.</span></h2>
+      <div class="feature-grid">
+        <article class="feature-card feature-highlight"><div class="feature-icon">⌘</div><h3>Paste it. Done.</h3><p>Copy any screenshot and paste it straight into your workspace. Skip the save-and-upload routine.</p><span class="feature-number">01 / INSTANT INPUT</span></article>
+        <article class="feature-card"><div class="feature-icon">✧</div><h3>AI-powered precision</h3><p>Let AI separate your subject from the background while keeping the details that matter.</p><span class="feature-number">02 / SMART CUTOUT</span></article>
+        <article class="feature-card"><div class="feature-icon">▦</div><h3>Make it yours</h3><p>Preview your cut-out on transparent, light, dark, or custom-color backgrounds.</p><span class="feature-number">03 / CUSTOM PREVIEW</span></article>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how"><div class="how-copy"><div class="section-kicker">THREE STEPS. THAT'S IT.</div><h2>From screenshot<br>to <span>standout.</span></h2><p>No complicated tools or editing skills. Just bring your image and let the magic happen.</p></div><div class="steps"><div class="step"><div class="step-no">01</div><div><h3>Paste or upload</h3><p>Copy a screenshot and hit Ctrl + V, or choose an image from your device.</p></div><span>↗</span></div><div class="step"><div class="step-no">02</div><div><h3>Let AI work</h3><p>Click Remove Background. Your image is processed and the background disappears.</p></div><span>✦</span></div><div class="step"><div class="step-no">03</div><div><h3>Download & create</h3><p>Get a high-quality PNG with a transparent background, ready for anywhere.</p></div><span>↓</span></div></div></section>
+
+    <section class="cta-band"><div><span class="section-kicker">READY WHEN YOU ARE</span><h2>Your next great image<br>starts <em>right here.</em></h2></div><a href="#workspace" class="primary-btn">Try BG Remover <span>↗</span></a></section>
+
+    <section class="faq section-wrap" id="faq"><div class="section-kicker">GOOD TO KNOW</div><h2>Questions? <span>Answered.</span></h2><div class="faq-list"><details><summary>How do I paste a screenshot?</summary><p>Copy an image or screenshot to your clipboard, then press Ctrl + V (or Cmd + V on Mac) while this page is open. You can also use the Paste image button.</p></details><details><summary>Does background removal work automatically?</summary><p>Yes, once an AI background-removal API is configured on the server. This starter project includes secure server-side integration for remove.bg.</p></details><details><summary>Which image formats are supported?</summary><p>PNG, JPG/JPEG, and WEBP images up to 12 MB are supported.</p></details><details><summary>Can I download a transparent image?</summary><p>Yes. The result is returned as a PNG with transparency. Use the preview background controls to check how it looks on different colors.</p></details></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>bg<span class="brand-light">remover</span></span></a><span>Made for the images you imagine. <b>✦</b></span><span>© 2026 BG Remover</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="paste-overlay hidden" id="pasteOverlay">Drop your image anywhere to add it <span>✕</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
